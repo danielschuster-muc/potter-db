@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Banner, Head, Search } from "nextra/components";
+import { Head, Search } from "nextra/components";
 import { notFound } from "next/navigation";
 import { getPageMap } from "nextra/page-map";
 import { Footer, LastUpdated, Layout, Navbar } from "nextra-theme-docs";
@@ -35,13 +35,6 @@ export default async function RootLayout({
       <Head />
       <body>
         <Layout
-          banner={
-            <Banner storageKey="hacktoberfest-2023">
-              <a href="https://github.com/danielschuster-muc/potter-db" target="_blank">
-                🎉 Participate in Hacktoberfest 2023 by contributing to Potter DB →
-              </a>
-            </Banner>
-          }
           navbar={
             <Navbar
               logo={<span>Potter DB: Docs</span>}

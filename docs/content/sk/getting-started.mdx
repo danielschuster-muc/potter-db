@@ -1,4 +1,4 @@
-import { Bleed } from 'nextra/components'
+import { Bleed, Table } from 'nextra/components'
 
 # REST vs. GraphQL
 
@@ -8,30 +8,30 @@ Potter DB: API ponúka dva hlavné spôsoby prístupu k magickým dátam: **REST
 
 ## Technická špecifikácia
 {
-<table>
+<Table>
   <thead>
-    <tr>
-      <th>Čo</th>
-      <th>Popis</th>
-    </tr>
+    <Table.Tr>
+      <Table.Th>Čo</Table.Th>
+      <Table.Th>Popis</Table.Th>
+    </Table.Tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Autentikácia</td>
-      <td>zdarma, <b>bez potreby autentikácie</b></td>
-    </tr>
-    <tr>
-      <td>Základné URL</td>
-      <td>
+    <Table.Tr>
+      <Table.Td>Autentikácia</Table.Td>
+      <Table.Td>zdarma, <b>bez potreby autentikácie</b></Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>Základné URL</Table.Td>
+      <Table.Td>
         https://api.potterdb.com/
-      </td>
-    </tr>
-    <tr>
-      <td>Aktuálna verzia</td>
-      <td>v1</td>
-    </tr>
+      </Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>Aktuálna verzia</Table.Td>
+      <Table.Td>v1</Table.Td>
+    </Table.Tr>
   </tbody>
-</table>
+</Table>
 }
 
 ## Obmedzenie maximálneho počtu požiadaviek

@@ -1,3 +1,5 @@
+import { Table } from "nextra/components";
+
 # Personajes
 
 Este recurso proporciona información sobre personajes del universo de Harry Potter.
@@ -5,14 +7,14 @@ Este recurso proporciona información sobre personajes del universo de Harry Pot
 ## Atributos
 
 {
-<table>
+<Table>
   <thead>
-    <tr>
-      <th>Nombre</th>
-      <th>Tipo</th>
-      <th>Descripción</th>
-      <th>Filterable</th>
-    </tr>
+    <Table.Tr>
+      <Table.Th>Nombre</Table.Th>
+      <Table.Th>Tipo</Table.Th>
+      <Table.Th>Descripción</Table.Th>
+      <Table.Th>Filterable</Table.Th>
+    </Table.Tr>
   </thead>
   <tbody>
     {[
@@ -43,13 +45,13 @@ Este recurso proporciona información sobre personajes del universo de Harry Pot
       { name: "weight", type: "string", description: "El peso en libras de este personaje.", filterable: true },
       { name: "wiki", type: "string", description: "Un enlace a la página Wiki de Harry Potter de este personaje.", filterable: false },
     ].map((item) => (
-      <tr key={item.name}>
-        <td>{item.name}</td>
-        <td>{item.type}</td>
-        <td>{item.description}</td>
-        <td>{item.filterable == true ? '✅' : '❌'}</td>
-      </tr>
+      <Table.Tr key={item.name}>
+        <Table.Td>{item.name}</Table.Td>
+        <Table.Td>{item.type}</Table.Td>
+        <Table.Td>{item.description}</Table.Td>
+        <Table.Td>{item.filterable == true ? '✅' : '❌'}</Table.Td>
+      </Table.Tr>
     ))}
   </tbody>
-</table>
+</Table>
 }

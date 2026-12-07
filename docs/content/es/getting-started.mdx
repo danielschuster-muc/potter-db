@@ -1,4 +1,4 @@
-import { Bleed } from 'nextra/components'
+import { Bleed, Table } from 'nextra/components'
 
 # REST vs. GraphQL
 
@@ -9,30 +9,30 @@ La API Potter DB: ofrece dos formas principales de acceder a nuestros datos mág
 ## Detalles tecnicos
 
 {
-<table>
+<Table>
   <thead>
-    <tr>
-      <th>Tipo</th>
-      <th>Descripción</th>
-    </tr>
+    <Table.Tr>
+      <Table.Th>Tipo</Table.Th>
+      <Table.Th>Descripción</Table.Th>
+    </Table.Tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Autenticación</td>
-      <td>De uso gratuito, <b>no necesitas autenticación</b></td>
-    </tr>
-    <tr>
-      <td>Base URL</td>
-      <td>
+    <Table.Tr>
+      <Table.Td>Autenticación</Table.Td>
+      <Table.Td>De uso gratuito, <b>no necesitas autenticación</b></Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>Base URL</Table.Td>
+      <Table.Td>
         https://api.potterdb.com/
-      </td>
-    </tr>
-    <tr>
-      <td>Version actual</td>
-      <td>v1</td>
-    </tr>
+      </Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>Version actual</Table.Td>
+      <Table.Td>v1</Table.Td>
+    </Table.Tr>
   </tbody>
-</table>
+</Table>
 }
 
 ## Limites de tarifa

@@ -1,4 +1,4 @@
-import { Bleed } from 'nextra/components'
+import { Bleed, Table } from 'nextra/components'
 
 # REST ou GraphQL
 L'API "Potter DB" offre deux moyens d'accéder à nos données magiques :  **REST** et **GraphQL**. Vous pouvez choisir celui qui convient le mieux à vos besoins et/ou à votre style de développement.
@@ -7,30 +7,30 @@ L'API "Potter DB" offre deux moyens d'accéder à nos données magiques :  **RES
 
 ## Détails techniques
 {
-<table>
+<Table>
   <thead>
-    <tr>
-      <th>Objet</th>
-      <th>Description</th>
-    </tr>
+    <Table.Tr>
+      <Table.Th>Objet</Table.Th>
+      <Table.Th>Description</Table.Th>
+    </Table.Tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Authentification</td>
-      <td>Libre accès, <b>pas d'authentification</b> requise</td>
-    </tr>
-    <tr>
-      <td>URL de base</td>
-      <td>
+    <Table.Tr>
+      <Table.Td>Authentification</Table.Td>
+      <Table.Td>Libre accès, <b>pas d'authentification</b> requise</Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>URL de base</Table.Td>
+      <Table.Td>
         https://api.potterdb.com/
-      </td>
-    </tr>
-    <tr>
-      <td>Version en cours</td>
-      <td>v1</td>
-    </tr>
+      </Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>Version en cours</Table.Td>
+      <Table.Td>v1</Table.Td>
+    </Table.Tr>
   </tbody>
-</table>
+</Table>
 }
 
 ## Limitation du nombre de requêtes

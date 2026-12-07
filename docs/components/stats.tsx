@@ -1,3 +1,5 @@
+import { Table } from "nextra/components";
+
 import graphqlFetcher from "../lib/fetchers/graphqlFetcher";
 
 type Labels = {
@@ -28,15 +30,15 @@ export async function Stats({ labels }: { labels: Labels }) {
   }));
 
   return (
-    <table>
+    <Table>
       <tbody>
         {rows.map(({ key, label, count }) => (
-          <tr key={key}>
-            <td>{label}</td>
-            <td>{count}</td>
-          </tr>
+          <Table.Tr key={key}>
+            <Table.Td>{label}</Table.Td>
+            <Table.Td>{count}</Table.Td>
+          </Table.Tr>
         ))}
       </tbody>
-    </table>
+    </Table>
   );
 }

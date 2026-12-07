@@ -1,16 +1,18 @@
+import { Table } from "nextra/components";
+
 # Personnages
 Cette ressource fournit des informations sur les personnages de l'Univers Harry Potter.
 
 ## Attributs
 {
-  <table>
+  <Table>
     <thead>
-      <tr>
-        <th>Nom</th>
-        <th>Type</th>
-        <th>Description</th>
-        <th>Filtrable</th>
-      </tr>
+      <Table.Tr>
+        <Table.Th>Nom</Table.Th>
+        <Table.Th>Type</Table.Th>
+        <Table.Th>Description</Table.Th>
+        <Table.Th>Filtrable</Table.Th>
+      </Table.Tr>
     </thead>
     <tbody>
       {[
@@ -173,13 +175,13 @@ Cette ressource fournit des informations sur les personnages de l'Univers Harry 
           filterable: false
         }
       ].map((item) => (
-        <tr key={item.name}>
-          <td>{item.name}</td>
-          <td>{item.type}</td>
-          <td>{item.description}</td>
-          <td>{item.filterable == true ? '✅' : '❌'}</td>
-        </tr>
+        <Table.Tr key={item.name}>
+          <Table.Td>{item.name}</Table.Td>
+          <Table.Td>{item.type}</Table.Td>
+          <Table.Td>{item.description}</Table.Td>
+          <Table.Td>{item.filterable == true ? '✅' : '❌'}</Table.Td>
+        </Table.Tr>
       ))}
     </tbody>
-  </table>
+  </Table>
 }
