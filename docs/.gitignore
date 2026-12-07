@@ -4,3 +4,6 @@ node_modules
 dist
 .env*.local
 .env
+
+# pagefind search index
+public/_pagefind/

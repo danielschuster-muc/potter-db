@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: http://localhost:3002
+Host: https://docs.potterdb.com
 
 # Sitemaps
-Sitemap: http://localhost:3002/sitemap.xml
+Sitemap: https://docs.potterdb.com/sitemap.xml
