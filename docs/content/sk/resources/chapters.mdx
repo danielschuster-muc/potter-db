@@ -1,17 +1,19 @@
+import { Table } from "nextra/components";
+
 # Kapitoly (chapters)
 
 Tento zdroj obsahuje informácie o kapitolách jednotlivých kníh zo sveta Harryho Pottera.
 
 ## Atribúty
 {
-<table>
+<Table>
   <thead>
-    <tr>
-      <th>Názov</th>
-      <th>Typ</th>
-      <th>Popis</th>
-      <th>Filtrovateľný</th>
-    </tr>
+    <Table.Tr>
+      <Table.Th>Názov</Table.Th>
+      <Table.Th>Typ</Table.Th>
+      <Table.Th>Popis</Table.Th>
+      <Table.Th>Filtrovateľný</Table.Th>
+    </Table.Tr>
   </thead>
   <tbody>
     {[
@@ -40,13 +42,13 @@ Tento zdroj obsahuje informácie o kapitolách jednotlivých kníh zo sveta Harr
         filterable: true,
       },
     ].map((item) => (
-      <tr key={item.name}>
-        <td>{item.name}</td>
-        <td>{item.type}</td>
-        <td>{item.description}</td>
-        <td>{item.filterable == true ? "✅" : "❌"}</td>
-      </tr>
+      <Table.Tr key={item.name}>
+        <Table.Td>{item.name}</Table.Td>
+        <Table.Td>{item.type}</Table.Td>
+        <Table.Td>{item.description}</Table.Td>
+        <Table.Td>{item.filterable == true ? "✅" : "❌"}</Table.Td>
+      </Table.Tr>
     ))}
   </tbody>
-</table>
+</Table>
 }

@@ -1,4 +1,4 @@
-import { Bleed } from 'nextra/components'
+import { Bleed, Table } from 'nextra/components'
 
 # REST vs. GraphQL
 
@@ -10,30 +10,30 @@ Die "Potter DB: API" bietet zwei Möglichkeiten, um an unsere zauberhaften Daten
 ## Technical details
 
 {
-<table>
+<Table>
   <thead>
-    <tr>
-      <th>Was</th>
-      <th>Beschreibung</th>
-    </tr>
+    <Table.Tr>
+      <Table.Th>Was</Table.Th>
+      <Table.Th>Beschreibung</Table.Th>
+    </Table.Tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Authentifizierung</td>
-      <td>Kostenlose Benutzung, <b>keine Authentifizierung</b> nötig</td>
-    </tr>
-    <tr>
-      <td>Basis-URL</td>
-      <td>
+    <Table.Tr>
+      <Table.Td>Authentifizierung</Table.Td>
+      <Table.Td>Kostenlose Benutzung, <b>keine Authentifizierung</b> nötig</Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>Basis-URL</Table.Td>
+      <Table.Td>
         https://api.potterdb.com/
-      </td>
-    </tr>
-    <tr>
-      <td>Aktuelle Version</td>
-      <td>v1</td>
-    </tr>
+      </Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>Aktuelle Version</Table.Td>
+      <Table.Td>v1</Table.Td>
+    </Table.Tr>
   </tbody>
-</table>
+</Table>
 }
 
 ## Obergrenze der Anfragen

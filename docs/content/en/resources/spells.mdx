@@ -1,16 +1,18 @@
+import { Table } from "nextra/components";
+
 # Spells
 This resource provides information about spells from the Harry Potter Universe.
 
 ## Attributes
 {
-<table>
+<Table>
   <thead>
-    <tr>
-      <th>Name</th>
-      <th>Type</th>
-      <th>Description</th>
-      <th>Filterable</th>
-    </tr>
+    <Table.Tr>
+      <Table.Th>Name</Table.Th>
+      <Table.Th>Type</Table.Th>
+      <Table.Th>Description</Table.Th>
+      <Table.Th>Filterable</Table.Th>
+    </Table.Tr>
   </thead>
   <tbody>
     {[
@@ -75,13 +77,13 @@ This resource provides information about spells from the Harry Potter Universe.
         filterable: false,
       },
     ].map((item) => (
-      <tr key={item.name}>
-        <td>{item.name}</td>
-        <td>{item.type}</td>
-        <td>{item.description}</td>
-        <td>{item.filterable == true ? "✅" : "❌"}</td>
-      </tr>
+      <Table.Tr key={item.name}>
+        <Table.Td>{item.name}</Table.Td>
+        <Table.Td>{item.type}</Table.Td>
+        <Table.Td>{item.description}</Table.Td>
+        <Table.Td>{item.filterable == true ? "✅" : "❌"}</Table.Td>
+      </Table.Tr>
     ))}
   </tbody>
-</table>
+</Table>
 }
