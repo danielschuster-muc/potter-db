@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import SmallSpinner from "./SmallSpinner";
 import { FaSearch, FaTimes } from "react-icons/fa";
@@ -18,7 +18,6 @@ export default function Searchbar({
   const [queryCopy, setQueryCopy] = useState("");
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams()!;
 
   const handleSearchChange = (newQuery: string) => {
     setQueryCopy(newQuery);
@@ -29,15 +28,12 @@ export default function Searchbar({
     router.push(pathname);
   };
 
-  const createQueryString = useCallback(
-    (name: string, value: string) => {
-      const params = new URLSearchParams(searchParams);
-      params.set(name, value);
+  const createQueryString = useCallback((name: string, value: string) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set(name, value);
 
-      return params.toString();
-    },
-    [searchParams],
-  );
+    return params.toString();
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -53,6 +49,8 @@ export default function Searchbar({
     const params = new URLSearchParams(location.search);
     const q = params.get("q")?.toString() || "";
     setQuery(q);
+    // The URL is only available client-side, so sync it after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setQueryCopy(q);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

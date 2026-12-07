@@ -1,7 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: __dirname,
   images: {
-    domains: ["static.wikia.nocookie.net", "www.wizardingworld.com"],
+    remotePatterns: [
+      { protocol: "https", hostname: "static.wikia.nocookie.net" },
+      { protocol: "https", hostname: "www.wizardingworld.com" },
+    ],
     unoptimized: true,
   },
 };

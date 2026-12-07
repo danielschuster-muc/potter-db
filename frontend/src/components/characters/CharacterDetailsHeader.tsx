@@ -10,6 +10,8 @@ export default function CharacterDetailsHeader({ character }: { character: Chara
 
   useEffect(() => {
     if (alias_names?.length > 0) {
+      // Random pick must happen client-side to avoid a hydration mismatch.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSubtitle(alias_names[Math.floor(Math.random() * alias_names.length)]);
     }
   }, [alias_names]);

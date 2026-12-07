@@ -3,8 +3,9 @@ import React from "react";
 import { simpleFetch } from "@/lib/utils";
 import Potion from "@/types/Potion";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const rawPotion = await simpleFetch(`https://api.potterdb.com/v1/potions/${params.slug}`);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const rawPotion = await simpleFetch(`https://api.potterdb.com/v1/potions/${slug}`);
 
   if (!rawPotion || !rawPotion.data) {
     return {

@@ -6,8 +6,9 @@ import { notFound } from "next/navigation";
 import MovieAccordionList from "@/components/movies/MovieAccordionList";
 import MovieDetailsBody from "@/components/movies/MovieDetailsBody";
 
-export default async function MovieShow({ params }: { params: { slug: string } }) {
-  const rawMovie = await simpleFetch(`https://api.potterdb.com/v1/movies/${params.slug}`);
+export default async function MovieShow({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const rawMovie = await simpleFetch(`https://api.potterdb.com/v1/movies/${slug}`);
 
   if (!rawMovie || !rawMovie?.data) {
     return notFound();
