@@ -3,8 +3,9 @@ import React from "react";
 import { simpleFetch } from "@/lib/utils";
 import Movie from "@/types/Movie";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const rawMovie = await simpleFetch(`https://api.potterdb.com/v1/movies/${params.slug}`);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const rawMovie = await simpleFetch(`https://api.potterdb.com/v1/movies/${slug}`);
 
   if (!rawMovie || !rawMovie.data) {
     return {

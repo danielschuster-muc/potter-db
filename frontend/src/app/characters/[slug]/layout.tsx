@@ -3,8 +3,9 @@ import React from "react";
 import { simpleFetch } from "@/lib/utils";
 import Character from "@/types/Character";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const rawCharacter = await simpleFetch(`https://api.potterdb.com/v1/characters/${params.slug}`);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const rawCharacter = await simpleFetch(`https://api.potterdb.com/v1/characters/${slug}`);
 
   if (!rawCharacter || !rawCharacter.data) {
     return {

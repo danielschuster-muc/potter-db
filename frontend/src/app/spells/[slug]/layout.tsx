@@ -3,8 +3,9 @@ import React from "react";
 import { simpleFetch } from "@/lib/utils";
 import Spell from "@/types/Spell";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const rawSpell = await simpleFetch(`https://api.potterdb.com/v1/spells/${params.slug}`);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const rawSpell = await simpleFetch(`https://api.potterdb.com/v1/spells/${slug}`);
 
   if (!rawSpell || !rawSpell.data) {
     return {

@@ -5,8 +5,9 @@ import SpellDetailsBody from "@/components/spells/SpellDetailsBody";
 import { simpleFetch } from "@/lib/utils";
 import Spell from "@/types/Spell";
 
-export default async function SpellShow({ params }: { params: { slug: string } }) {
-  const rawSpell = await simpleFetch(`https://api.potterdb.com/v1/spells/${params.slug}`);
+export default async function SpellShow({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const rawSpell = await simpleFetch(`https://api.potterdb.com/v1/spells/${slug}`);
 
   if (!rawSpell || !rawSpell?.data) {
     return notFound();
