@@ -4,7 +4,11 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby "3.1.4"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.0.8"
+# Only the Rails frameworks loaded in config/application.rb (instead of the full "rails" meta-gem)
+gem "railties", "~> 7.0.10"
+gem "activerecord", "~> 7.0.10"
+gem "actionpack", "~> 7.0.10"
+gem "actionview", "~> 7.0.10"
 
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.4"
@@ -37,9 +41,6 @@ gem 'sitemap_generator', '~> 6.3'
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[mri mingw x64_mingw]
-
-  # Ruby implementation of GraphQL [https://github.com/rmosolgo/graphql-ruby]
-  gem "graphiql-rails", group: :development
 
   # Load environment variables from `.env` [https://github.com/bkeepers/dotenv]
   gem "dotenv-rails"
