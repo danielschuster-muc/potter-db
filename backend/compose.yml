@@ -23,7 +23,6 @@ services:
       - RAILS_ENV=production
       - DATABASE_URL=${DATABASE_URL}
       - SECRET_KEY_BASE=${SECRET_KEY_BASE}
-      - RAILS_MASTER_KEY=${RAILS_MASTER_KEY}
     depends_on:
       db:
         condition: service_healthy

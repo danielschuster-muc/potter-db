@@ -1,0 +1,11 @@
+# Secrets must never end up in the image; pass them via env at runtime
+.env
+.env.*
+config/master.key
+
+.git
+coverage
+log/*
+!log/.keep
+tmp
+spec
