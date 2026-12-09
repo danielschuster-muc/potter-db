@@ -1,7 +1,7 @@
 module V1
   class SpellsController < ApplicationController
     def index
-      allowed = %i[name incantation category effect light hand creator]
+      allowed = %i[name incantation category effect light hand creator image]
 
       jsonapi_filter(Spell.all, allowed) do |filtered|
         jsonapi_paginate(filtered.result) do |paginated|
