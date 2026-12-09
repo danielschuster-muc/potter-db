@@ -1,10 +1,10 @@
-FROM ruby:3.3.14-slim-bookworm AS base
+FROM ruby:3.4.13-slim-bookworm AS base
 WORKDIR /app
 
 # Build tools are only needed to compile native gems (pg, nokogiri, ...)
 FROM base AS build
 RUN apt-get update -qq && \
-    apt-get install -y --no-install-recommends build-essential libpq-dev git pkg-config && \
+    apt-get install -y --no-install-recommends build-essential libpq-dev libyaml-dev git pkg-config && \
     rm -rf /var/lib/apt/lists/*
 COPY Gemfile Gemfile.lock ./
 

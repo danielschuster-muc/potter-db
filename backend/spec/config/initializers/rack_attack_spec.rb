@@ -47,7 +47,7 @@ RSpec.describe "Rack::Attack", type: :request do
         end
       end
 
-      # rubocop:disable RSpec/NestedGroups
+      # rubocop:disable-next RSpec/NestedGroups
       context "when localhost" do
         skip("only run in test") unless Rails.env.test?
         let(:localhost_headers) { { "REMOTE_ADDR" => "127.0.0.1" } }
@@ -59,9 +59,8 @@ RSpec.describe "Rack::Attack", type: :request do
           end
         end
       end
-      # rubocop:enable RSpec/NestedGroups
 
-      # rubocop:disable RSpec/NestedGroups
+      # rubocop:disable-next RSpec/NestedGroups
       context "when potterdb.com" do
         let(:potterdb_headers) { { "REQUEST_URL" => "https://potterdb.com" } }
 
@@ -72,7 +71,6 @@ RSpec.describe "Rack::Attack", type: :request do
           end
         end
       end
-      # rubocop:enable RSpec/NestedGroups
     end
     # rubocop:enable RSpec/ExampleLength
   end

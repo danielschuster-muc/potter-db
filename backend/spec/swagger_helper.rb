@@ -6,7 +6,7 @@ RSpec.configure do |config|
   # Specify a root folder where Swagger JSON files are generated
   # NOTE: If you're using the rswag-api to serve API descriptions, you'll need
   # to ensure that it's configured to serve Swagger from the same folder
-  config.swagger_root = Rails.root.join('app/documentation').to_s
+  config.openapi_root = Rails.root.join('app/documentation').to_s
 
   # To keep your responses clean and validate against a strict schema, uncomment the below line.
   # config.swagger_strict_schema_validation = true
@@ -15,7 +15,7 @@ RSpec.configure do |config|
   # The swagger_docs configuration option has the filename including format in
   # the key, this may want to be changed to avoid putting yaml in json files.
   # Defaults to json. Accepts ':json' and ':yaml'.
-  config.swagger_format = :yaml
+  config.openapi_format = :yaml
 
   # Define one or more Swagger documents and provide global metadata for each one
   # When you run the 'rswag:specs:swaggerize' rake task, the complete Swagger will
@@ -23,7 +23,7 @@ RSpec.configure do |config|
   # By default, the operations defined in spec files are added to the first
   # document below. You can override this behavior by adding a swagger_doc tag to the
   # the root example_group in your specs, e.g. describe '...', swagger_doc: 'v2/swagger.json'
-  config.swagger_docs = {
+  config.openapi_specs = {
     'v1/openapi.yaml' => {
       openapi: '3.0.3',
       info: {
@@ -494,9 +494,8 @@ RSpec.configure do |config|
                 properties: {
                   self: {
                     type: :string,
-                    # rubocop:disable Layout/LineLength
+                    # rubocop:disable-next Layout/LineLength
                     pattern: "/v1/books/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/chapters/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-                    # rubocop:enable Layout/LineLength
                     example:
                       "/v1/books/7f8d9b7c-5a7c-4f7c-9d5a-1d8e6f7a8b9d/chapters/c1637a49-3cc8-4285-93a1-28e6579f1f20"
                   }
@@ -553,9 +552,8 @@ RSpec.configure do |config|
                 properties: {
                   self: {
                     type: :string,
-                    # rubocop:disable Layout/LineLength
+                    # rubocop:disable-next Layout/LineLength
                     pattern: "/v1/characters/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
-                    # rubocop:enable Layout/LineLength
                     example: "/v1/characters/c1637a49-3cc8-4285-93a1-28e6579f1f20"
                   }
                 }

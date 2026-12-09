@@ -22,7 +22,7 @@ Bundler.require(*Rails.groups)
 module PotterDBApi
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.0
+    config.load_defaults 7.2
 
     config.generators do |generate|
       generate.orm :active_record, primary_key_type: :uuid

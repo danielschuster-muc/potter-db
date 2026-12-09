@@ -1,14 +1,14 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "3.3.14"
+ruby "3.4.13"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 # Only the Rails frameworks loaded in config/application.rb (instead of the full "rails" meta-gem)
-gem "railties", "~> 7.0.10"
-gem "activerecord", "~> 7.0.10"
-gem "actionpack", "~> 7.0.10"
-gem "actionview", "~> 7.0.10"
+gem "railties", "~> 7.2.3"
+gem "activerecord", "~> 7.2.3"
+gem "actionpack", "~> 7.2.3"
+gem "actionview", "~> 7.2.3"
 
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.4"
@@ -60,6 +60,8 @@ group :development, :test do
   gem "rubocop-rails"
   # Code style checking for RSpec files [https://github.com/rubocop/rubocop-rspec]
   gem "rubocop-rspec"
+  # FactoryBot cops, split out of rubocop-rspec [https://github.com/rubocop/rubocop-factory_bot]
+  gem "rubocop-factory_bot"
   # Rubocop extension for enforcing graphql-ruby best practices [https://github.com/DmitryTsepelev/rubocop-graphql]
   gem 'rubocop-graphql'
   # An extension of RuboCop focused on code performance checks [https://github.com/rubocop/rubocop-performance]
