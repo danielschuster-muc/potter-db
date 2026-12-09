@@ -17,61 +17,46 @@ RSpec.describe "Rack::Attack", type: :request do
     Rack::Attack.enabled = false
   end
 
-  # TODO: fix this test, see: https://github.com/danielschuster-muc/potter-db/pull/733#discussion_r1339217847
   describe "GET /" do
     let(:limit) { 900 }
     let(:headers) { { "REMOTE_ADDR" => "1.2.3.4" } }
 
-    context "when number of requests < limit" do
+    context "when number of requests <= limit" do
       it "does not change the request status" do
         limit.times do
           get(root_path, headers:)
-          expect(response).not_to have_http_status(:too_many_requests)
+          expect(response).to have_http_status(:ok)
         end
       end
     end
 
     context "when number of requests > limit" do
-      # rubocop:disable RSpec/ExampleLength
+      before do
+        freeze_time
+        limit.times { get(root_path, headers:) }
+      end
+
+      after { unfreeze_time }
+
       it "changes the request status to 429" do
-        freeze_time do
-          (limit + 1).times do |i|
-            get(root_path, headers:)
-            expect(response).to have_http_status(:too_many_requests) if i > limit
-          end
-        end
+        get(root_path, headers:)
 
-        travel_to(1.hour.from_now) do
-          get(root_path, headers:)
-          expect(response).to have_http_status(:ok)
-        end
+        expect(response).to have_http_status(:too_many_requests)
+        expect(response.headers["RateLimit-Remaining"]).to eq("0")
       end
 
-      # rubocop:disable-next RSpec/NestedGroups
-      context "when localhost" do
-        skip("only run in test") unless Rails.env.test?
-        let(:localhost_headers) { { "REMOTE_ADDR" => "127.0.0.1" } }
+      it "only limits the IP that exceeded the limit" do
+        get root_path, headers: { "REMOTE_ADDR" => "5.6.7.8" }
 
-        it "does not change request status after 1 hour" do
-          (limit + 1).times do |i|
-            get root_path, headers: localhost_headers
-            expect(response).not_to have_http_status(:too_many_requests) if i > limit
-          end
-        end
+        expect(response).to have_http_status(:ok)
       end
 
-      # rubocop:disable-next RSpec/NestedGroups
-      context "when potterdb.com" do
-        let(:potterdb_headers) { { "REQUEST_URL" => "https://potterdb.com" } }
+      it "allows requests again after the period" do
+        travel 1.hour
+        get(root_path, headers:)
 
-        it "does not change request status after 1 hour" do
-          (limit + 1).times do |i|
-            get root_path, headers: potterdb_headers
-            expect(response).not_to have_http_status(:too_many_requests) if i > limit
-          end
-        end
+        expect(response).to have_http_status(:ok)
       end
     end
-    # rubocop:enable RSpec/ExampleLength
   end
 end

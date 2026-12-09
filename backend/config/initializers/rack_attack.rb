@@ -1,12 +1,8 @@
 class Rack::Attack
-  Rack::Attack.enabled = Rails.env.development? || Rails.env.production?
+  Rack::Attack.enabled = Rails.env.production?
   Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new # defaults to Rails.cache
 
-  safelist('allow from potter db root domain', &:db_domain?)
-
-  # 15 requests / minute
-  # 21600 requests / day
-  # 9000 requests / hour
+  # 900 requests / hour per IP (= 15 requests / minute)
   limit_proc = 900
   period_proc = 1.hour
 
@@ -28,7 +24,7 @@ class Rack::Attack
         errors: [
           {
             status:,
-            title: "To many requests!",
+            title: "Too many requests!",
             detail: "API rate limit exceeded for #{request.env['rack.attack.match_discriminator']}. Limit: #{rpm(match_data)}"
           }
         ]
@@ -46,20 +42,6 @@ class Rack::Attack
         "[#{payload[:request].env['rack.attack.throttle_data']}]"
       ].join(' ')
     )
-  end
-end
-
-class Rack::Attack::Request < ::Rack::Request
-  def localhost?
-    ip == "127.0.0.1"
-  end
-
-  def db_domain?
-    if Rails.env.development?
-      localhost?
-    else
-      base_url == "potterdb.com"
-    end
   end
 end
 
